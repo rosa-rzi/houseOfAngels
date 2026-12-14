@@ -32,16 +32,18 @@ robots.txt, sitemap.xml
 
 ## Contact form
 
-Because the site is static, form messages are delivered through a free form service. Until you set one up,
-the **Contact Us** button opens the visitor's own email app with the message already filled in, so nothing is lost.
+Messages from the Contact Us page are emailed to `houseofangels_bby@hotmail.com` through
+[FormSubmit](https://formsubmit.co), a free service that needs no account or password.
 
-To have messages arrive straight to your inbox:
-
-1. Create a free account at <https://formspree.io> using `houseofangels_bby@hotmail.com` (the free plan allows 50 messages a month).
-2. Create a new form. Formspree gives you an ID such as `xyzabcde`.
-3. In `contact-us/index.html`, replace `YOUR_FORM_ID` with that ID and commit.
-
-The visitor then sees the same "Thank you for reaching out to House Of Angels ❤️" message as on the old site.
+* **One-time activation:** the very first message sent from the form triggers an email from FormSubmit
+  to houseofangels_bby@hotmail.com. Open it and click **Activate Form**. Check the Junk folder if it doesn't arrive.
+  Until then, messages are not delivered.
+* Replies go straight to the parent: the sender's email is set as the reply-to address.
+* A hidden "honeypot" field filters out most spam bots.
+* **To change the receiving email:** in `contact-us/index.html`, edit the address at the end of the form's `action`
+  (and in `js/main.js`), commit, then activate again from the new inbox.
+* **Optional:** FormSubmit's activation email gives you a random alias string. If you put that alias in the form's `action` in place of the email
+  address, the address no longer appears in the page code.
 
 ---
 

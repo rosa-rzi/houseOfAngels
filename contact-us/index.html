@@ -42,18 +42,19 @@
     </div>
     <div>
       <!--
-        Form delivery: create a free form at https://formspree.io (sign up with houseofangels_bby@hotmail.com),
-        then replace YOUR_FORM_ID below with the ID it gives you (e.g. "xyzabcde").
-        Until then, pressing "Contact Us" opens the visitor's email app with the message filled in.
+        Messages are delivered by FormSubmit (https://formsubmit.co), a free service with no account.
+        The first message ever sent triggers an activation email to the address below; click "Activate Form" in it once.
       -->
-      <form class="form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form class="form" id="contact-form" action="https://formsubmit.co/ajax/houseofangels_bby@hotmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New inquiry from houseofangels.ca">
+        <input type="hidden" name="_template" value="table">
         <label for="name">Name <span class="req">(required)</span></label>
         <input id="name" name="name" type="text" autocomplete="name" required>
         <label for="email">Email <span class="req">(required)</span></label>
         <input id="email" name="email" type="email" autocomplete="email" required>
         <label for="message">Message</label>
         <textarea id="message" name="message"></textarea>
-        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Contact Us</button>
       </form>
       <div class="form-success" id="form-success" hidden tabindex="-1">

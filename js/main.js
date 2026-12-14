@@ -34,7 +34,7 @@ if (lightbox) {
   });
 }
 
-// Contact form: sends through Formspree once configured, otherwise falls back to email
+// Contact form: messages are delivered by email through FormSubmit (formsubmit.co)
 const form = document.getElementById('contact-form');
 if (form) {
   const success = document.getElementById('form-success');
@@ -42,25 +42,19 @@ if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    if (data.get('_gotcha')) return; // spam bot
+    if (data.get('_honey')) return; // spam bot
     const button = form.querySelector('button[type="submit"]');
-
-    if (form.action.includes('YOUR_FORM_ID')) {
-      const subject = encodeURIComponent('Daycare inquiry from ' + data.get('name'));
-      const body = encodeURIComponent(`${data.get('message') || ''}\n\n${data.get('name')}\n${data.get('email')}`);
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-      return;
-    }
-
     button.disabled = true;
     button.textContent = 'Sending…';
     try {
       const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error('Request failed');
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'Request failed');
       form.hidden = true;
       success.hidden = false;
       success.focus();
-    } catch {
+    } catch (err) {
+      console.error(err);
       button.disabled = false;
       button.textContent = 'Contact Us';
       alert(`Sorry, your message could not be sent. Please email us at ${EMAIL} or call (778) 881-2693.`);
