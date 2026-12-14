@@ -13,9 +13,9 @@ program/index.html    Program (learning circle, arts & crafts, outdoor play, fie
 gallery/index.html    Photo gallery with click-to-enlarge viewer
 contact-us/index.html Contact details, map, and contact form
 404.html              "Page not found" page
-css/style.css         All styles (brand pink #e40982, Josefin Sans + Lato)
+css/style.css         All styles (angel palette: halo blue, golden yellow, rosy red, meadow green; Fredoka + Nunito)
 js/main.js            Mobile menu, gallery viewer, contact form
-images/               Photos (gallery photos live in images/gallery/)
+images/               Photos and the angel logo (logo.png); gallery photos live in images/gallery/
 CNAME                 Custom domain for GitHub Pages (houseofangels.ca)
 vercel.json           Settings for Vercel
 robots.txt, sitemap.xml

@@ -34,16 +34,16 @@ if (lightbox) {
   });
 }
 
-// Contact form: messages are delivered by email through FormSubmit (formsubmit.co)
-const form = document.getElementById('contact-form');
-if (form) {
-  const success = document.getElementById('form-success');
-  const EMAIL = 'houseofangels_bby@hotmail.com';
+// Contact forms: messages are delivered by email through FormSubmit (formsubmit.co)
+const EMAIL = 'houseofangels_bby@hotmail.com';
+document.querySelectorAll('form.js-contact').forEach((form) => {
+  const success = form.nextElementSibling;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
     if (data.get('_honey')) return; // spam bot
     const button = form.querySelector('button[type="submit"]');
+    const label = button.textContent;
     button.disabled = true;
     button.textContent = 'Sending…';
     try {
@@ -56,8 +56,8 @@ if (form) {
     } catch (err) {
       console.error(err);
       button.disabled = false;
-      button.textContent = 'Contact Us';
+      button.textContent = label;
       alert(`Sorry, your message could not be sent. Please email us at ${EMAIL} or call (778) 881-2693.`);
     }
   });
-}
+});
